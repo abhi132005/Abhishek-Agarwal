@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Agarwal – Business Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --ink:      #0D0F14;
+    --ink2:     #1E2230;
+    --smoke:    #F5F6FA;
+    --white:    #FFFFFF;
+    --accent:   #1B6CF2;   /* data-blue  */
+    --accent2:  #00C6A2;   /* teal KPI   */
+    --muted:    #64748B;
+    --border:   #E2E8F0;
+    --card-bg:  #FFFFFF;
+    --hero-bg:  #0D0F14;
+    --tag-bg:   #EEF4FF;
+    --tag-txt:  #1B6CF2;
+    --radius:   14px;
+    --shadow:   0 4px 24px rgba(13,15,20,.08);
+    --shadow-lg:0 12px 48px rgba(13,15,20,.14);
+  }
+
+  /* ── RESET ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--smoke); color: var(--ink); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; }
+
+  /* ── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+    background: rgba(13,15,20,.82); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--white); letter-spacing: -.02em;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.65);
+    letter-spacing: .04em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+  .nav-cta {
+    background: var(--accent); color: var(--white) !important;
+    padding: 7px 18px; border-radius: 8px; font-size: .82rem !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: #1456c4 !important; color: var(--white) !important; }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    background: var(--hero-bg); color: var(--white);
+    min-height: 100vh; padding: 120px 5vw 80px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(27,108,242,.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,198,162,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 60px; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+    color: var(--accent2); letter-spacing: .14em; text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 2px; background: var(--accent2);
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05;
+    letter-spacing: -.03em; margin-bottom: 12px;
+  }
+  .hero-name .line2 { color: var(--accent2); }
+  .hero-role {
+    font-size: 1.15rem; color: rgba(255,255,255,.55);
+    font-weight: 400; margin-bottom: 28px;
+  }
+  .hero-summary {
+    font-size: .97rem; color: rgba(255,255,255,.72);
+    max-width: 560px; line-height: 1.75; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 13px 28px; border-radius: 10px; font-weight: 600; font-size: .92rem;
+    transition: transform .15s, box-shadow .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(27,108,242,.4); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.85);
+    padding: 13px 28px; border-radius: 10px; font-weight: 500; font-size: .92rem;
+    transition: border-color .2s, background .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { border-color: var(--accent2); background: rgba(0,198,162,.08); }
+
+  /* Hero stat cards */
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: 20px 24px; min-width: 170px;
+    backdrop-filter: blur(8px);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem;
+    color: var(--white); line-height: 1;
+  }
+  .stat-num span { color: var(--accent2); }
+  .stat-label { font-size: .75rem; color: rgba(255,255,255,.45); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── SECTION BASE ───────────────────────────────────── */
+  section { padding: 90px 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+    color: var(--accent); letter-spacing: .14em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.03em;
+    color: var(--ink); margin-bottom: 48px; line-height: 1.1;
+  }
+  .section-title em { color: var(--accent); font-style: normal; }
+
+  /* ── WHY HIRE ME ────────────────────────────────────── */
+  #why { background: var(--ink); }
+  #why .section-eyebrow { color: var(--accent2); }
+  #why .section-title { color: var(--white); }
+  #why .section-title em { color: var(--accent2); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .why-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--radius); padding: 28px 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .why-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .why-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(27,108,242,.3), rgba(0,198,162,.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 16px;
+  }
+  .why-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 8px; }
+  .why-card p { font-size: .87rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+  /* ── SKILLS DASHBOARD ───────────────────────────────── */
+  #skills { background: var(--smoke); }
+  .skills-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .skill-group {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px;
+    box-shadow: var(--shadow);
+  }
+  .skill-group h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .92rem;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .skill-item { margin-bottom: 16px; }
+  .skill-top { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 500; margin-bottom: 6px; }
+  .skill-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    animation: fillBar 1.2s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes fillBar { from { width: 0 !important; } }
+  .skill-pct { color: var(--accent); font-weight: 600; font-size: .82rem; }
+
+  /* Tool tags */
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-txt);
+    padding: 5px 14px; border-radius: 99px;
+    font-size: .79rem; font-weight: 500;
+    border: 1px solid rgba(27,108,242,.15);
+  }
+  .tag.teal { background: #E6FAF7; color: #00956F; border-color: rgba(0,198,162,.2); }
+  .tag.dark { background: var(--ink2); color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.08); }
+
+  /* ── EXPERIENCE TIMELINE ────────────────────────────── */
+  #experience { background: var(--white); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  }
+  .tl-item { position: relative; margin-bottom: 48px; }
+  .tl-dot {
+    position: absolute; left: -28px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  .tl-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--tag-bg); color: var(--accent);
+    padding: 4px 12px; border-radius: 99px;
+    font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .tl-company { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.18rem; color: var(--ink); }
+  .tl-role { font-size: .92rem; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .tl-meta { font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
+  .tl-bullets { padding-left: 0; }
+  .tl-bullets li {
+    font-size: .88rem; color: var(--ink2); line-height: 1.7;
+    padding-left: 18px; position: relative; margin-bottom: 8px;
+  }
+  .tl-bullets li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--accent2);
+  }
+  .impact-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #EEF9F6, #E6FAF7);
+    color: #00956F; font-weight: 700; font-size: .78rem;
+    padding: 3px 10px; border-radius: 6px; margin-left: 8px;
+  }
+
+  /* ── PROJECTS ───────────────────────────────────────── */
+  #projects { background: var(--smoke); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .project-label {
+    font-family: 'JetBrains Mono', monospace; font-size: .7rem;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+    margin-bottom: 10px;
+  }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.08rem; color: var(--ink); margin-bottom: 8px; }
+  .project-problem {
+    font-size: .83rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px;
+    padding: 10px 12px; background: #FFF8F0; border-left: 3px solid #F59E0B;
+    border-radius: 0 6px 6px 0;
+  }
+  .project-outcome {
+    font-size: .84rem; color: var(--ink2); line-height: 1.65; margin-bottom: 16px;
+  }
+  .project-outcome strong { color: var(--accent2); }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ── CERTIFICATIONS ─────────────────────────────────── */
+  #certs { background: var(--white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .cert-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 20px; display: flex; align-items: flex-start; gap: 16px;
+    background: var(--card-bg); box-shadow: var(--shadow);
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    background: var(--tag-bg);
+  }
+  .cert-body h4 { font-weight: 600; font-size: .92rem; color: var(--ink); margin-bottom: 4px; }
+  .cert-body p { font-size: .8rem; color: var(--muted); }
+
+  /* ── EDUCATION ──────────────────────────────────────── */
+  #education { background: var(--ink2); }
+  #education .section-title { color: var(--white); }
+  #education .section-title em { color: var(--accent2); }
+  #education .section-eyebrow { color: var(--accent2); }
+  .edu-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius); padding: 36px 40px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; align-items: start;
+  }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--white); margin-bottom: 6px; }
+  .edu-uni { font-size: .92rem; color: var(--accent2); font-weight: 600; margin-bottom: 4px; }
+  .edu-loc { font-size: .82rem; color: rgba(255,255,255,.45); margin-bottom: 14px; }
+  .edu-courses { display: flex; flex-wrap: wrap; gap: 8px; }
+  .edu-cgpa {
+    text-align: right;
+  }
+  .cgpa-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 3rem; color: var(--accent2); line-height: 1;
+  }
+  .cgpa-label { font-size: .72rem; color: rgba(255,255,255,.4); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── CAREER GOALS ───────────────────────────────────── */
+  #goals { background: var(--smoke); }
+  .goals-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 40px;
+    box-shadow: var(--shadow); display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;
+  }
+  .goal-item { display: flex; gap: 16px; }
+  .goal-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem;
+    color: var(--border); line-height: 1; flex-shrink: 0; width: 40px;
+  }
+  .goal-text h4 { font-weight: 600; font-size: .95rem; color: var(--ink); margin-bottom: 6px; }
+  .goal-text p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── ACHIEVEMENTS ───────────────────────────────────── */
+  #achievements { background: var(--white); }
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .ach-card {
+    border-radius: var(--radius); padding: 28px 22px; text-align: center;
+    transition: transform .2s;
+  }
+  .ach-card:hover { transform: translateY(-4px); }
+  .ach-card.blue { background: linear-gradient(135deg, #EEF4FF, #DDE8FF); }
+  .ach-card.teal { background: linear-gradient(135deg, #E6FAF7, #C8F5ED); }
+  .ach-card.amber { background: linear-gradient(135deg, #FFF8E6, #FFEFC2); }
+  .ach-card.purple { background: linear-gradient(135deg, #F3EEFF, #E5D9FF); }
+  .ach-emoji { font-size: 2rem; margin-bottom: 12px; }
+  .ach-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .96rem; color: var(--ink); margin-bottom: 6px; }
+  .ach-sub { font-size: .8rem; color: var(--muted); }
+
+  /* ── CONTACT ────────────────────────────────────────── */
+  #contact { background: var(--ink); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-title em { color: var(--accent2); }
+  #contact .section-eyebrow { color: var(--accent2); }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .contact-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius); padding: 22px 20px;
+    display: flex; align-items: center; gap: 14px;
+    transition: border-color .2s, background .2s;
+  }
+  .contact-card:hover { border-color: var(--accent2); background: rgba(0,198,162,.06); }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px;
+    background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .contact-info p { font-size: .72rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  .contact-info a { font-size: .88rem; color: var(--white); font-weight: 500; word-break: break-all; }
+  .contact-info a:hover { color: var(--accent2); }
+
+  /* ── KEY STRENGTHS ──────────────────────────────────── */
+  #strengths { background: var(--smoke); }
+  .strengths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .strength-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 20px; text-align: center;
+    box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+  }
+  .strength-card:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .strength-icon { font-size: 2rem; margin-bottom: 12px; }
+  .strength-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .96rem; color: var(--ink); margin-bottom: 6px; }
+  .strength-card p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,.06);
+    padding: 24px 5vw; text-align: center;
+    font-size: .78rem; color: rgba(255,255,255,.3);
+  }
+  footer span { color: var(--accent2); }
+
+  /* ── SCROLL ANIMATIONS ──────────────────────────────── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; }
+    .stat-card { min-width: 130px; flex: 1; }
+    .nav-links { display: none; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-cgpa { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AA<span>.</span></div>
+  <div class="nav-links">
+    <a href="#why">Why Me</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Open to Opportunities · Business Analyst</div>
+      <h1 class="hero-name">
+        Abhishek<br>
+        <span class="line2">Agarwal</span>
+      </h1>
+      <p class="hero-role">Aspiring Business Analyst &nbsp;·&nbsp; Data Storyteller &nbsp;·&nbsp; BI Developer</p>
+      <p class="hero-summary">
+        I turn messy business problems into clean dashboards, sharp insights, and decisions that move the needle. 
+        Proficient in Power BI, SQL, Tableau, and Advanced Excel — I've already delivered real impact across 
+        marketing, sales, and financial analysis in a professional setting.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:abhishekagarwal132005@gmail.com" class="btn-primary">✉ Hire Me</a>
+        <a href="https://linkedin.com/in/" target="_blank" class="btn-ghost">🔗 LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">BI Dashboards Delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40<span>%</span></div>
+        <div class="stat-label">Reporting Time Saved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Case Studies Authored</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8.3</div>
+        <div class="stat-label">CGPA / 10.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HIRE ME -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">The case for me</div>
+    <h2 class="section-title fade-up">Why Hire <em>Me?</em></h2>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">📊</div>
+        <h3>End-to-End Analysis</h3>
+        <p>From raw SQL queries and data cleaning to interactive Power BI dashboards — I own the full analytics pipeline, not just pieces of it.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🎯</div>
+        <h3>Business-First Thinking</h3>
+        <p>Every chart I build answers a real business question. I frame problems before I build solutions, which means my outputs actually get used.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">⚡</div>
+        <h3>Proven Speed Gains</h3>
+        <p>Reduced report turnaround time by 30% at Fyntrest by standardising data pipelines — measurable impact, not just activity.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🌐</div>
+        <h3>Global Business Context</h3>
+        <p>International Business degree + hands-on financial analysis across 5+ sectors — I understand markets, not just models.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🏆</div>
+        <h3>Recognised Performer</h3>
+        <p>Best Performer Award at IMUN 2026 as Under Secretary General for Marketing — leadership and communication under pressure.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📈</div>
+        <h3>Self-Driven Learner</h3>
+        <p>Deloitte & Citibank job simulations, Advanced Excel certification — I proactively close skill gaps before employers ask for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY STRENGTHS -->
+<section id="strengths">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Core competencies</div>
+    <h2 class="section-title fade-up">Key <em>Strengths</em></h2>
+    <div class="strengths-grid">
+      <div class="strength-card fade-up">
+        <div class="strength-icon">🔍</div>
+        <h3>Root Cause Analysis</h3>
+        <p>I don't just flag problems — I trace them to their source with data.</p>
+      </div>
+      <div class="strength-card fade-up">
+        <div class="strength-icon">🗣</div>
+        <h3>Stakeholder Communication</h3>
+        <p>Translating complex findings into executive-ready reports and briefings.</p>
+      </div>
+      <div class="strength-card fade-up">
+        <div class="strength-icon">🧩</div>
+        <h3>Process Mapping</h3>
+        <p>Streamlining workflows from multi-source data to polished outputs.</p>
+      </div>
+      <div class="strength-card fade-up">
+        <div class="strength-icon">💡</div>
+        <h3>KPI Frameworks</h3>
+        <p>Designing metrics that actually reflect what a business cares about.</p>
+      </div>
+      <div class="strength-card fade-up">
+        <div class="strength-icon">📑</div>
+        <h3>Business Case Development</h3>
+        <p>Structuring ambiguous problems into clear, evidence-backed recommendations.</p>
+      </div>
+      <div class="strength-card fade-up">
+        <div class="strength-icon">🌍</div>
+        <h3>Competitive Intelligence</h3>
+        <p>Tracking market dynamics across sectors and surfacing strategic signals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS DASHBOARD -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Technical proficiency</div>
+    <h2 class="section-title fade-up">Skills <em>Dashboard</em></h2>
+    <div class="skills-cols">
+
+      <div class="skill-group fade-up">
+        <h3>BI & Visualisation</h3>
+        <div class="skill-item">
+          <div class="skill-top"><span>Power BI (DAX, Power Query)</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>Tableau</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>Advanced Excel</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group fade-up">
+        <h3>Data & Programming</h3>
+        <div class="skill-item">
+          <div class="skill-top"><span>SQL (Joins, Window Fns)</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>ETL & Data Cleaning</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>Statistical Analysis</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group fade-up">
+        <h3>Financial & Business</h3>
+        <div class="skill-item">
+          <div class="skill-top"><span>Financial Analysis</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>P&L / Revenue Modeling</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>Market Research</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group fade-up">
+        <h3>Tools & Technologies</h3>
+        <div class="tool-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Tableau</span>
+          <span class="tag teal">SQL</span>
+          <span class="tag teal">DAX</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Power Query</span>
+          <span class="tag teal">ETL</span>
+          <span class="tag">VLOOKUP</span>
+          <span class="tag teal">Pivot Tables</span>
+          <span class="tag">Competitive Analysis</span>
+          <span class="tag teal">KPI Frameworks</span>
+          <span class="tag">Business Valuation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Professional track record</div>
+    <h2 class="section-title fade-up">Internship <em>Experience</em></h2>
+    <div class="timeline">
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-badge">📍 Pune, India</div>
+        <div class="tl-company">Fyntrest</div>
+        <div class="tl-role">Financial Analysis Intern</div>
+        <div class="tl-meta">Aug 2025 – Oct 2025 &nbsp;·&nbsp; 3 months</div>
+        <ul class="tl-bullets">
+          <li>
+            Conducted in-depth analysis of business valuations, financial statements, and sector trends across <strong>5+ industries</strong>; 
+            synthesised findings into <strong>10+ structured case studies</strong> for EdTech platform integration — measurably improving content 
+            accuracy and learner engagement. <span class="impact-badge">🎯 10+ Case Studies</span>
+          </li>
+          <li>
+            Established an ongoing competitive intelligence function, tracking market trends across 5+ sectors and authoring 
+            bi-weekly reports that <strong>directly informed pricing strategy</strong> and competitive positioning decisions.
+          </li>
+          <li>
+            Streamlined the research-to-publish pipeline by building standardised templates and consolidating data sources, 
+            reducing estimated report turnaround time by <strong>30%</strong>. <span class="impact-badge">⚡ -30% Turnaround</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Business case studies</div>
+    <h2 class="section-title fade-up">Projects & <em>Achievements</em></h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-label">Case Study 01 · Marketing</div>
+        <div class="project-title">Marketing ROI Analysis – Campaign Effectiveness</div>
+        <div class="project-problem">
+          🔍 Problem: Marketing spend distributed across campaigns with zero visibility into which channels drove conversions or where budget was wasted.
+        </div>
+        <div class="project-outcome">
+          Queried and cleaned raw campaign data using SQL & Excel; segmented customers by behaviour and demographics to identify 
+          high-value audience groups. Tracked social media performance, conversion rates, and cost-per-acquisition.
+          <br><br>
+          <strong>✅ Built an interactive Power BI dashboard</strong> with slicers and drill-through filters surfacing top-converting 
+          segments and underperformers — enabling data-driven budget reallocation.
+        </div>
+        <div class="project-tools">
+          <span class="tag">Power BI</span><span class="tag teal">SQL</span><span class="tag">DAX</span><span class="tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-label">Case Study 02 · Sales</div>
+        <div class="project-title">Sales Performance Optimisation – Revenue Trends</div>
+        <div class="project-problem">
+          🔍 Problem: Sales leadership had no real-time view into revenue, average price, or product-level performance across 12 months of transactional data.
+        </div>
+        <div class="project-outcome">
+          Designed an end-to-end Power BI solution using DAX measures and calculated columns; surfaced live KPIs: revenue, average 
+          price, and month-over-month growth; identified top and underperforming products.
+          <br><br>
+          <strong>✅ Delivered self-service reporting dashboard</strong> that reduced stakeholder reporting time by an estimated 
+          <strong>40%</strong> — enabling evidence-based resource allocation and sales strategy decisions.
+        </div>
+        <div class="project-tools">
+          <span class="tag">Power BI</span><span class="tag teal">SQL</span><span class="tag">DAX</span><span class="tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-label">Case Study 03 · Retention</div>
+        <div class="project-title">Gym Membership Revenue – Churn & Retention Analysis</div>
+        <div class="project-problem">
+          🔍 Problem: Management had no structured view of membership churn, retention rates, or which subscription tiers were actually driving revenue.
+        </div>
+        <div class="project-outcome">
+          Built a Power BI dashboard tracking MRR, churn, and retention across monthly, quarterly, and annual tiers.
+          <br><br>
+          <strong>✅ Revealed through data segmentation</strong> that annual memberships drove <strong>60%+ of total revenue</strong> — 
+          a key insight that directly guided membership promotion strategy.
+        </div>
+        <div class="project-tools">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Excel</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Verified credentials</div>
+    <h2 class="section-title fade-up">Certifications & <em>Recognition</em></h2>
+    <div class="certs-grid">
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🔷</div>
+        <div class="cert-body">
+          <h4>Data Analytics & Forensic Technology Job Simulation</h4>
+          <p>Deloitte · via Forage</p>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🏦</div>
+        <div class="cert-body">
+          <h4>Wealth Management Job Simulation</h4>
+          <p>Citibank · via Forage</p>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">📗</div>
+        <div class="cert-body">
+          <h4>Advanced Excel Certification</h4>
+          <p>Udemy · Advanced Level</p>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-body">
+          <h4>Best Performer Award · IMUN 2026</h4>
+          <p>Under Secretary General, Marketing · Leadership Recognition</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS / LEADERSHIP -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Impact & leadership</div>
+    <h2 class="section-title fade-up">Achievements & <em>Leadership</em></h2>
+    <div class="ach-grid">
+      <div class="ach-card blue fade-up">
+        <div class="ach-emoji">⚡</div>
+        <div class="ach-title">30% Faster Reports</div>
+        <div class="ach-sub">Streamlined research-to-publish pipeline at Fyntrest</div>
+      </div>
+      <div class="ach-card teal fade-up">
+        <div class="ach-emoji">📊</div>
+        <div class="ach-title">40% Time Saved</div>
+        <div class="ach-sub">Self-service sales dashboard reduced stakeholder reporting effort</div>
+      </div>
+      <div class="ach-card amber fade-up">
+        <div class="ach-emoji">🏆</div>
+        <div class="ach-title">Best Performer — IMUN 2026</div>
+        <div class="ach-sub">USG Marketing — international model UN conference</div>
+      </div>
+      <div class="ach-card purple fade-up">
+        <div class="ach-emoji">💡</div>
+        <div class="ach-title">60%+ Revenue Insight</div>
+        <div class="ach-sub">Surfaced that annual memberships drove majority of gym MRR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Academic background</div>
+    <h2 class="section-title fade-up">Education &amp; <em>Coursework</em></h2>
+    <div class="edu-card fade-up">
+      <div>
+        <div class="edu-degree">Bachelor of Business Administration</div>
+        <div class="edu-uni">International Business · Indira College of Commerce &amp; Science</div>
+        <div class="edu-loc">📍 Pune, India &nbsp;·&nbsp; Jul 2023 – May 2026</div>
+        <div class="edu-courses">
+          <span class="tag dark">Strategic Management</span>
+          <span class="tag dark">Global Business</span>
+          <span class="tag dark">Financial Analysis</span>
+          <span class="tag dark">Business Statistics</span>
+        </div>
+      </div>
+      <div class="edu-cgpa">
+        <div class="cgpa-num">8.3</div>
+        <div class="cgpa-label">CGPA / 10.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER GOALS -->
+<section id="goals">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Looking ahead</div>
+    <h2 class="section-title fade-up">Career <em>Goals</em></h2>
+    <div class="goals-card fade-up">
+      <div class="goal-item">
+        <div class="goal-num">01</div>
+        <div class="goal-text">
+          <h4>Business Analyst Role</h4>
+          <p>Secure a full-time BA or Data Analyst position where I can own the end-to-end analytics workflow and deliver measurable business outcomes.</p>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-num">02</div>
+        <div class="goal-text">
+          <h4>Expand BI Expertise</h4>
+          <p>Deepen proficiency in cloud BI tools (Azure, Google Looker) and advance into predictive analytics and machine learning for business intelligence.</p>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-num">03</div>
+        <div class="goal-text">
+          <h4>Cross-Functional Leadership</h4>
+          <p>Grow into a strategy or product analytics role, bridging data, business, and stakeholder worlds — turning insights into company-wide decisions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-up">Get in touch</div>
+    <h2 class="section-title fade-up">Let's <em>Connect</em></h2>
+    <div class="contact-grid">
+      <a href="mailto:abhishekagarwal132005@gmail.com" class="contact-card fade-up">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <p>Email</p>
+          <a href="mailto:abhishekagarwal132005@gmail.com">abhishekagarwal132005@gmail.com</a>
+        </div>
+      </a>
+      <a href="tel:+918767113546" class="contact-card fade-up">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <p>Phone</p>
+          <a href="tel:+918767113546">+91 8767113546</a>
+        </div>
+      </a>
+      <a href="https://wa.me/918767113546" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info">
+          <p>WhatsApp</p>
+          <a href="https://wa.me/918767113546">+91 8767113546</a>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-info">
+          <p>LinkedIn</p>
+          <a href="https://linkedin.com/in/">View Profile</a>
+        </div>
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon">🐙</div>
+        <div class="contact-info">
+          <p>GitHub</p>
+          <a href="https://github.com/">View Repositories</a>
+        </div>
+      </a>
+      <div class="contact-card fade-up">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <p>Location</p>
+          <a>Pune, India</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Crafted with purpose · <span>Abhishek Agarwal</span> · Business Analyst Portfolio · 2025
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
